@@ -108,7 +108,7 @@ await runBars({
 
     const fresh = want.filter((w) => !state.positions.has(w.symbol));
     if (fresh.length === 0 || state.cash === 0n) return [];
-    const deploy = breadthOk ? 0.65 : 0.3;
+    const deploy = breadthOk ? 0.45 : 0.2;
     const budget = Number(state.cash) * deploy;
     const invVol = fresh.map((w) => 1 / w.vol);
     const invSum = invVol.reduce((a, b) => a + b, 0);
