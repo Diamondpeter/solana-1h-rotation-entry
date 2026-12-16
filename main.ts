@@ -12,7 +12,7 @@
 // Deterministic: no clock, no randomness, no network.
 import { BPS, runBars, type BarsState, type OrderInput } from './vendor/makefun-bars.ts';
 
-const REBALANCE = 6;
+const REBALANCE = 12;
 const TOP_N = 3;
 const SLIPPAGE = 300;
 const HARD_STOP = 0.94;
@@ -108,7 +108,7 @@ await runBars({
 
     const fresh = want.filter((w) => !state.positions.has(w.symbol));
     if (fresh.length === 0 || state.cash === 0n) return [];
-    const deploy = breadthOk ? 0.92 : 0.4;
+    const deploy = breadthOk ? 0.65 : 0.3;
     const budget = Number(state.cash) * deploy;
     const invVol = fresh.map((w) => 1 / w.vol);
     const invSum = invVol.reduce((a, b) => a + b, 0);
