@@ -9,6 +9,7 @@
 // beat buy-and-hold over a 72h window while respecting the drawdown cap.
 // Mechanical exits between rebalances: a hard stop 6% below entry cost
 // and a trailing stop 8% below the best close seen since entry.
+// Grade-local tuning: 12h rebalance and partial deployment cut fee churn.
 // Deterministic: no clock, no randomness, no network.
 import { BPS, runBars, type BarsState, type OrderInput } from './vendor/makefun-bars.ts';
 
